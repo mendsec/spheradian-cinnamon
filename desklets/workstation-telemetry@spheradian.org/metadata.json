@@ -1,0 +1,7 @@
+{
+  "uuid": "workstation-telemetry@spheradian.org",
+  "name": "Workstation OS Telemetry",
+  "description": "Tactical FUI telemetry and Spheradian Trust Domain reference desklet",
+  "version": "1.0.0",
+  "prevent-decorations": true
+}

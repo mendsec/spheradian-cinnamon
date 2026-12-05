@@ -1,0 +1,60 @@
+{
+  "name": "Spheradian-Workstation",
+  "version": "1.0.0",
+  "description": "Workstation OS FUI + Spheradian visual system for Cinnamon",
+  "palette": {
+    "bgCanvas": "#0B1020",
+    "bgPanel": "#141B2D",
+    "bgPanelAlpha": "rgba(20, 27, 45, 0.94)",
+    "bgElevated": "#16284C",
+    "line": "#23304D",
+    "textPrimary": "#E8EDF5",
+    "textMuted": "#9AA7BD",
+    "accentCyan": "#4FD1C5",
+    "accentBlue": "#4C8DFF",
+    "warnAmber": "#F6C445"
+  },
+  "trustDomains": {
+    "CoreVault": {
+      "hex": "#C252FF",
+      "motif": "★",
+      "label": "CORE // VAULT",
+      "stroke": "double-notched"
+    },
+    "TrustedWork": {
+      "hex": "#2EFF85",
+      "motif": "■",
+      "label": "TRUSTED // WORK",
+      "stroke": "solid"
+    },
+    "IsolatedApp": {
+      "hex": "#24C7FF",
+      "motif": "●",
+      "label": "ISOLATED // APP",
+      "stroke": "dotted"
+    },
+    "UntrustedNet": {
+      "hex": "#FFAD1F",
+      "motif": "◆",
+      "label": "UNTRUSTED // NET",
+      "stroke": "hatched"
+    },
+    "DisposableRed": {
+      "hex": "#FF2938",
+      "motif": "▲",
+      "label": "DISP // RED",
+      "stroke": "double-dashed"
+    }
+  },
+  "geometry": {
+    "panelHeightPx": 36,
+    "radiusSmPx": 4,
+    "radiusMdPx": 6,
+    "borderWidthPx": 1,
+    "motionMs": 120
+  },
+  "typography": {
+    "uiFont": "\"Inter\", \"Ubuntu\", \"Cantarell\", sans-serif",
+    "monoFont": "\"JetBrains Mono\", \"Ubuntu Mono\", monospace"
+  }
+}

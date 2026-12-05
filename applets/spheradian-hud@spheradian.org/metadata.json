@@ -1,0 +1,7 @@
+{
+  "uuid": "spheradian-hud@spheradian.org",
+  "name": "Spheradian Orientation HUD",
+  "description": "Workstation OS + Spheradian Top Orientation Strip: active Galaxy, window count, and Trust Domain indicator",
+  "version": "1.0.0",
+  "max-instances": 1
+}
