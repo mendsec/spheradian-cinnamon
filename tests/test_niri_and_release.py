@@ -53,10 +53,18 @@ class TestNiriAndRelease(unittest.TestCase):
             "01-ARCHITECTURE.md",
             "02-UI-UX-SPEC.md",
             "03-SECURITY-AND-LEAST-PRIVILEGE.md",
+            "04-NIRI-SPHERADIAN-CONVERSION.md",
         ):
             path = ROOT / "docs" / doc
             self.assertTrue(path.is_file(), f"Missing doc: {doc}")
             self.assertGreater(path.stat().st_size, 200)
+
+    def test_niri_hot_edge_patch_and_glsl_shader_exist(self) -> None:
+        patch = ROOT / "patches" / "niri" / "0001-hot-edge-panning.patch"
+        self.assertTrue(patch.is_file())
+        self.assertIn("handle_hot_edge_pan", patch.read_text(encoding="utf-8"))
+        kdl = (ROOT / "niri" / "config.kdl").read_text(encoding="utf-8")
+        self.assertIn("custom-shader", kdl)
 
 
 if __name__ == "__main__":

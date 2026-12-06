@@ -3,13 +3,15 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="${ROOT_DIR}/dist/niri-trixie"
+PATCH_DIR="${ROOT_DIR}/patches/niri"
 NIRI_TAG="${NIRI_TAG:-v26.04}"
 
 mkdir -p "${OUT_DIR}"
 
-echo "Building niri (${NIRI_TAG}) inside Podman debian:trixie container..."
+echo "Building Spheradian-patched niri (${NIRI_TAG}) inside Podman debian:trixie container..."
 podman run --rm \
   -v "${OUT_DIR}:/out:Z" \
+  -v "${PATCH_DIR}:/patches:ro,Z" \
   debian:trixie \
   bash -euo pipefail -c "
     apt-get update
@@ -23,6 +25,9 @@ podman run --rm \
     export PATH=\"/root/.cargo/bin:\$PATH\"
     git clone --depth 1 --branch '${NIRI_TAG}' https://github.com/niri-wm/niri.git /tmp/niri
     cd /tmp/niri
+    for p in /patches/*.patch; do
+      [ -e \"\$p\" ] && git apply \"\$p\"
+    done
     cargo build --release --locked
     cp target/release/niri /out/niri
     cp resources/niri.desktop /out/niri.desktop

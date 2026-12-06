@@ -1,0 +1,92 @@
+diff --git a/src/input/mod.rs b/src/input/mod.rs
+index f1ad493..99a0ece 100644
+--- a/src/input/mod.rs
++++ b/src/input/mod.rs
+@@ -2603,6 +2603,8 @@ impl State {
+ 
+         pointer.frame(self);
+ 
++        self.niri.handle_hot_edge_pan(pos);
++
+         // contents_under() will return no surface when the hot corner should trigger, so
+         // pointer.motion() will set the current focus to None.
+         if under.hot_corner && pointer.current_focus().is_none() {
+@@ -2696,6 +2698,8 @@ impl State {
+ 
+         pointer.frame(self);
+ 
++        self.niri.handle_hot_edge_pan(pos);
++
+         // contents_under() will return no surface when the hot corner should trigger, so
+         // pointer.motion() will set the current focus to None.
+         if under.hot_corner && pointer.current_focus().is_none() {
+diff --git a/src/niri.rs b/src/niri.rs
+index ec40e01..ea19241 100644
+--- a/src/niri.rs
++++ b/src/niri.rs
+@@ -368,6 +368,8 @@ pub struct Niri {
+     /// resolution mice.
+     pub notified_activity_this_iteration: bool,
+     pub pointer_inside_hot_corner: bool,
++    pub hot_edge_last_pan: Option<std::time::Instant>,
++    pub hot_edge_side: i8,
+     pub tablet_cursor_location: Option<Point<f64, Logical>>,
+     pub gesture_swipe_3f_cumulative: Option<(f64, f64)>,
+     pub overview_scroll_swipe_gesture: ScrollSwipeGesture,
+@@ -2579,6 +2581,8 @@ impl Niri {
+             pointer_inactivity_timer_got_reset: false,
+             notified_activity_this_iteration: false,
+             pointer_inside_hot_corner: false,
++            hot_edge_last_pan: None,
++            hot_edge_side: 0,
+             tablet_cursor_location: None,
+             gesture_swipe_3f_cumulative: None,
+             overview_scroll_swipe_gesture: ScrollSwipeGesture::new(),
+@@ -3054,6 +3058,47 @@ impl Niri {
+         Some((output, pos_within_output))
+     }
+ 
++    pub fn handle_hot_edge_pan(&mut self, pos: Point<f64, Logical>) {
++        let Some((output, pos_within)) = self.output_under(pos) else {
++            self.hot_edge_side = 0;
++            return;
++        };
++        let output = output.clone();
++        let Some(geom) = self.global_space.output_geometry(&output) else {
++            self.hot_edge_side = 0;
++            return;
++        };
++        let edge_px = 4.0;
++        let side: i8 = if pos_within.x <= edge_px {
++            -1
++        } else if pos_within.x >= geom.size.w as f64 - edge_px {
++            1
++        } else {
++            0
++        };
++        if side == 0 {
++            self.hot_edge_side = 0;
++            return;
++        }
++        let now = std::time::Instant::now();
++        let cooldown_ok = self
++            .hot_edge_last_pan
++            .map(|t| now.duration_since(t) >= std::time::Duration::from_millis(380))
++            .unwrap_or(true);
++        if side != self.hot_edge_side || cooldown_ok {
++            self.hot_edge_side = side;
++            if cooldown_ok {
++                if let Some(ws) = self.layout.active_workspace_mut() {
++                    let panned = if side < 0 { ws.focus_left() } else { ws.focus_right() };
++                    if panned {
++                        self.hot_edge_last_pan = Some(now);
++                        self.queue_redraw_all();
++                    }
++                }
++            }
++        }
++    }
++
+     fn is_inside_hot_corner(&self, output: &Output, pos: Point<f64, Logical>) -> bool {
+         let config = self.config.borrow();
+         let hot_corners = output
