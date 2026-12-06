@@ -13,7 +13,7 @@ input {
 }
 
 layout {
-    gaps 8
+    gaps 10
     center-focused-column "never"
 
     preset-column-widths {
@@ -31,17 +31,38 @@ layout {
     }
 
     border {
-        off
+        on
+        width 2
+        active-color "#2EFF85"
+        inactive-color "#23304D"
     }
 }
 
+// Trust Domain border examples (compositor-owned, unforgeable by apps)
+window-rule {
+    match app-id=r#"^(firefox|chromium|google-chrome)$"#
+    border {
+        active-color "#FFAD1F"
+    }
+}
+
+window-rule {
+    match app-id=r#"^(nemo|org\.gnome\.Nautilus)$"#
+    border {
+        active-color "#24C7FF"
+    }
+}
+
+spawn-at-startup "swaybg" "-i" "/home/spheradian/.themes/Spheradian-Workstation/wallpaper.png" "-m" "fill"
 spawn-at-startup "waybar"
+spawn-at-startup "mako"
 
 prefer-no-csd
 
 binds {
     Mod+Return { spawn "gnome-terminal"; }
     Mod+Space { spawn "fuzzel"; }
+    Mod+E { spawn "nemo"; }
     Mod+O { toggle-overview; }
     Mod+Q { close-window; }
 
