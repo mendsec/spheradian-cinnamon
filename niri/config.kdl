@@ -74,6 +74,13 @@ animations {
     }
 }
 
+// Default 100% Floating mode: overlap-able & freely draggable (Super+Left-Click)
+window-rule {
+    open-floating true
+    default-column-width { proportion 0.6; }
+    default-window-height { proportion 0.72; }
+}
+
 // Trust Domain border examples (compositor-owned, unforgeable by apps)
 window-rule {
     match app-id=r#"^(firefox|chromium|google-chrome)$"#
@@ -121,6 +128,7 @@ binds {
     Mod+F { maximize-column; }
     F11 { maximize-column; }
     Mod+V { toggle-window-floating; }
+    Alt+V { toggle-window-floating; }
     Mod+R { switch-preset-column-width; }
 
     // Navigate columns & Galaxies
