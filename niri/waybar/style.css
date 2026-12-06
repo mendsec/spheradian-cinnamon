@@ -7,42 +7,54 @@
 
 window#waybar {
     background-color: rgba(20, 27, 45, 0.94);
-    border-bottom: 1px solid #23304D;
+    border-top: 1px solid #23304D;
     color: #E8EDF5;
 }
 
-#workspaces button {
-    padding: 0 10px;
-    color: #9AA7BD;
-    border-bottom: 2px solid transparent;
+#custom-launcher,
+#custom-terminal,
+#custom-files,
+#custom-overview,
+#custom-hotkeys {
+    background-color: #0B1020;
+    border: 1px solid #23304D;
+    border-radius: 6px;
+    padding: 4px 12px;
+    margin: 5px 3px;
+    color: #E8EDF5;
 }
 
-#workspaces button.active {
+#custom-launcher {
+    border-color: #4FD1C5;
+    color: #4FD1C5;
+    font-weight: 700;
+}
+
+#custom-launcher:hover,
+#custom-terminal:hover,
+#custom-files:hover,
+#custom-overview:hover,
+#custom-hotkeys:hover {
     background-color: #16284C;
-    color: #E8EDF5;
-    border-bottom: 2px solid #4FD1C5;
+    border-color: #4FD1C5;
 }
 
 #custom-spheradian-domain {
     background-color: #0B1020;
     border: 1px solid #23304D;
     border-left: 3px solid #2EFF85;
-    border-radius: 4px;
-    padding: 2px 10px;
-    margin: 4px 0;
+    border-radius: 6px;
+    padding: 4px 12px;
+    margin: 5px 0;
     color: #E8EDF5;
 }
 
-#custom-hotkeys {
-    background-color: #16284C;
-    border: 1px solid #4FD1C5;
-    border-radius: 4px;
-    padding: 2px 10px;
-    margin: 4px 4px;
-    color: #4FD1C5;
-}
-
-#cpu, #memory, #clock, #window {
+#cpu, #memory, #clock {
     padding: 0 10px;
+    color: #9AA7BD;
+}
+
+#clock {
     color: #E8EDF5;
+    font-weight: 600;
 }

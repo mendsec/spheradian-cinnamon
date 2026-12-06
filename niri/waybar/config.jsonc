@@ -1,27 +1,53 @@
 {
   "layer": "top",
-  "position": "top",
-  "height": 36,
+  "position": "bottom",
+  "height": 42,
   "spacing": 6,
-  "modules-left": ["niri/workspaces", "niri/window"],
-  "modules-center": ["custom/spheradian-domain"],
-  "modules-right": ["custom/hotkeys", "cpu", "memory", "clock"],
+  "modules-left": [
+    "custom/launcher",
+    "custom/terminal",
+    "custom/files",
+    "custom/overview"
+  ],
+  "modules-center": [
+    "custom/spheradian-domain"
+  ],
+  "modules-right": [
+    "custom/hotkeys",
+    "cpu",
+    "memory",
+    "clock"
+  ],
 
+  "custom/launcher": {
+    "format": "◎ APPS",
+    "on-click": "fuzzel",
+    "tooltip": false
+  },
+  "custom/terminal": {
+    "format": "❯_ TERM",
+    "on-click": "foot",
+    "tooltip": false
+  },
+  "custom/files": {
+    "format": "▤ FILES",
+    "on-click": "nemo",
+    "tooltip": false
+  },
+  "custom/overview": {
+    "format": "⊞ GALAXIES [F2]",
+    "on-click": "niri msg action toggle-overview",
+    "tooltip": false
+  },
+  "custom/spheradian-domain": {
+    "exec": "echo '■ TRUSTED // WORK  ·  PLANISPHERE'",
+    "interval": "once",
+    "tooltip": false
+  },
   "custom/hotkeys": {
     "format": "? ATALHOS [F1]",
     "on-click": "niri msg action show-hotkey-overlay",
     "tooltip": false
-  },
-
-  "niri/workspaces": {
-    "format": "G{index}"
-  },
-  "niri/window": {
-    "max-length": 42
-  },
-  "custom/spheradian-domain": {
-    "exec": "echo '■ TRUSTED // WORK  ·  PLANISPHERE'",
-    "interval": "once"
   },
   "cpu": {
     "format": "CPU {usage}%",
@@ -32,6 +58,6 @@
     "interval": 5
   },
   "clock": {
-    "format": "{:%H:%M  %Y-%m-%d}"
+    "format": "{:%H:%M  %d/%m}"
   }
 }

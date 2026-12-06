@@ -28,8 +28,10 @@ class TestNiriAndRelease(unittest.TestCase):
 
     def test_waybar_fuzzel_and_mako_configs_are_valid(self) -> None:
         waybar = json.loads((ROOT / "niri" / "waybar" / "config.jsonc").read_text(encoding="utf-8"))
-        self.assertEqual(waybar["height"], 36)
+        self.assertEqual(waybar["height"], 42)
+        self.assertEqual(waybar["position"], "bottom")
         self.assertIn("custom/hotkeys", waybar["modules-right"])
+        self.assertIn("custom/launcher", waybar["modules-left"])
 
         fuzzel = (ROOT / "niri" / "fuzzel" / "fuzzel.ini").read_text(encoding="utf-8")
         self.assertIn("4fd1c5ff", fuzzel)

@@ -1,4 +1,8 @@
-// Spheradian Planisphere (Niri) — Workstation OS Edition
+// Spheradian Planisphere (Niri) — Workstation OS + ChromeOS Productivity Shelf
+
+environment {
+    GTK_USE_PORTAL "0"
+}
 
 input {
     keyboard {
@@ -62,20 +66,22 @@ spawn-at-startup "mako"
 prefer-no-csd
 
 binds {
-    // Hotkey map (F1 or Super+/)
+    // Hotkey map (F1, Super+F1, or Super+/)
     F1 { show-hotkey-overlay; }
+    Mod+F1 { show-hotkey-overlay; }
     Mod+Slash { show-hotkey-overlay; }
 
-    // Launchers (Super + Alt aliases for nested VM comfort)
-    Mod+Return { spawn "gnome-terminal"; }
-    Alt+Return { spawn "gnome-terminal"; }
+    // Instant Launchers (Super + Alt aliases)
+    Mod+Return { spawn "foot"; }
+    Alt+Return { spawn "foot"; }
     Mod+Space { spawn "fuzzel"; }
     Alt+Space { spawn "fuzzel"; }
     Mod+E { spawn "nemo"; }
     Alt+E { spawn "nemo"; }
 
-    // Planisphere Overview (F2 / Super+O / Alt+O)
+    // Planisphere Overview (F2, Super+F2, Super+O, Alt+O)
     F2 { toggle-overview; }
+    Mod+F2 { toggle-overview; }
     Mod+O { toggle-overview; }
     Alt+O { toggle-overview; }
 
