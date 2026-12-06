@@ -40,7 +40,11 @@
     "tooltip": false
   },
   "custom/spheradian-domain": {
-    "format": "■ TRUSTED // WORK  ·  PLANISPHERE",
+    "exec": "$HOME/spheradian-workstation/scripts/domain-switcher.sh",
+    "return-type": "json",
+    "signal": 8,
+    "interval": 60,
+    "on-click": "$HOME/spheradian-workstation/scripts/domain-switcher.sh --next",
     "tooltip": false
   },
   "custom/hotkeys": {

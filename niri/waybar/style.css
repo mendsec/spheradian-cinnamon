@@ -49,6 +49,12 @@ window#waybar {
     color: #E8EDF5;
 }
 
+#custom-spheradian-domain.trusted { border-left-color: #2EFF85; }
+#custom-spheradian-domain.isolated { border-left-color: #24C7FF; }
+#custom-spheradian-domain.untrusted { border-left-color: #FFAD1F; }
+#custom-spheradian-domain.disposable { border-left-color: #FF2938; }
+#custom-spheradian-domain.core { border-left-color: #C252FF; }
+
 #cpu, #memory, #clock {
     padding: 0 10px;
     color: #9AA7BD;
