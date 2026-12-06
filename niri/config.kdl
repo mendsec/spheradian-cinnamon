@@ -60,10 +60,15 @@ spawn-at-startup "mako"
 prefer-no-csd
 
 binds {
+    F1 { show-hotkey-overlay; }
+    Mod+Slash { show-hotkey-overlay; }
+
     Mod+Return { spawn "gnome-terminal"; }
     Mod+Space { spawn "fuzzel"; }
+    Alt+Space { spawn "fuzzel"; }
     Mod+E { spawn "nemo"; }
     Mod+O { toggle-overview; }
+    F2 { toggle-overview; }
     Mod+Q { close-window; }
 
     Mod+Left  { focus-column-left; }

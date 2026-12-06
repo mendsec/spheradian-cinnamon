@@ -5,7 +5,13 @@
   "spacing": 6,
   "modules-left": ["niri/workspaces", "niri/window"],
   "modules-center": ["custom/spheradian-domain"],
-  "modules-right": ["cpu", "memory", "clock"],
+  "modules-right": ["custom/hotkeys", "cpu", "memory", "clock"],
+
+  "custom/hotkeys": {
+    "format": "? ATALHOS [F1]",
+    "on-click": "niri msg action show-hotkey-overlay",
+    "tooltip": false
+  },
 
   "niri/workspaces": {
     "format": "G{index}"

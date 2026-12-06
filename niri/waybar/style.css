@@ -33,6 +33,15 @@ window#waybar {
     color: #E8EDF5;
 }
 
+#custom-hotkeys {
+    background-color: #16284C;
+    border: 1px solid #4FD1C5;
+    border-radius: 4px;
+    padding: 2px 10px;
+    margin: 4px 4px;
+    color: #4FD1C5;
+}
+
 #cpu, #memory, #clock, #window {
     padding: 0 10px;
     color: #E8EDF5;

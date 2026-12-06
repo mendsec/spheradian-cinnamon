@@ -11,9 +11,9 @@ if [[ ! -f "${DISK_IMG}" || ! -f "${SEED_ISO}" ]]; then
 fi
 
 echo "Starting Spheradian-Workstation VM (SSH on localhost:2222, user/pass: spheradian/spheradian)..."
-VGA_ARGS=(-device virtio-vga -display gtk)
+VGA_ARGS=(-device virtio-vga -display "gtk,grab-on-hover=on")
 if [[ "${1:-}" == "--gl" ]]; then
-  VGA_ARGS=(-device virtio-vga-gl -display "gtk,gl=on")
+  VGA_ARGS=(-device virtio-vga-gl -display "gtk,gl=on,grab-on-hover=on")
 fi
 
 exec qemu-system-x86_64 \
