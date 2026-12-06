@@ -4,16 +4,15 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BACKUP_DIR="${ROOT_DIR}/backups"
 STAMP="$(date +%Y%m%d-%H%M%S)"
-BACKUP_FILE="${BACKUP_DIR}/cinnamon-${STAMP}.dconf"
+BACKUP_FILE="${BACKUP_DIR}/cinnamon-raw-${STAMP}.dconf"
 
 mkdir -p "${BACKUP_DIR}"
-echo "[1/5] Backing up current Cinnamon & Terminal dconf state -> ${BACKUP_FILE}"
-{
-  echo "[org/cinnamon]"
-  dconf dump /org/cinnamon/ | sed '/^\[/s/^\[/[org\/cinnamon\//; s/^\[org\/cinnamon\/\/\]/[org\/cinnamon]/'
-} > "${BACKUP_FILE}" 2>/dev/null || dconf dump /org/cinnamon/ > "${BACKUP_FILE}"
-dconf dump /org/cinnamon/ > "${BACKUP_DIR}/cinnamon-raw-${STAMP}.dconf"
-ln -sfn "cinnamon-raw-${STAMP}.dconf" "${BACKUP_DIR}/latest-cinnamon.dconf"
+echo "[1/5] Backing up current Cinnamon dconf state -> ${BACKUP_FILE}"
+if dconf dump /org/cinnamon/ > "${BACKUP_FILE}" 2>/dev/null; then
+  ln -sfn "cinnamon-raw-${STAMP}.dconf" "${BACKUP_DIR}/latest-cinnamon.dconf"
+else
+  echo "Warning: could not dump dconf (no active DBus session?); continuing."
+fi
 
 echo "[2/5] Building Spheradian-Workstation theme..."
 python3 "${ROOT_DIR}/scripts/build_theme.py"
@@ -31,6 +30,8 @@ echo "[4/5] Applying Workstation OS + Spheradian Cinnamon settings..."
 gsettings set org.cinnamon.theme name "Spheradian-Workstation"
 gsettings set org.cinnamon.desktop.interface gtk-theme "Spheradian-Workstation"
 gsettings set org.cinnamon.desktop.wm.preferences theme "Spheradian-Workstation"
+gsettings set org.cinnamon.desktop.background picture-uri "file://${HOME}/.themes/Spheradian-Workstation/wallpaper.svg"
+gsettings set org.cinnamon.desktop.background picture-options "zoom"
 
 # Top Orientation Strip (36px top panel)
 gsettings set org.cinnamon panels-enabled "['1:0:top']"
@@ -46,6 +47,17 @@ CURRENT_APPLETS="$(gsettings get org.cinnamon enabled-applets)"
 if [[ "${CURRENT_APPLETS}" != *"spheradian-hud@spheradian.org"* ]]; then
   NEW_APPLETS="${CURRENT_APPLETS%]}, 'panel1:center:0:spheradian-hud@spheradian.org:99']"
   gsettings set org.cinnamon enabled-applets "${NEW_APPLETS}"
+fi
+
+# Enable workstation-telemetry@spheradian.org desklet if not already present
+CURRENT_DESKLETS="$(gsettings get org.cinnamon enabled-desklets 2>/dev/null || echo '@as []')"
+if [[ "${CURRENT_DESKLETS}" != *"workstation-telemetry@spheradian.org"* ]]; then
+  if [[ "${CURRENT_DESKLETS}" == "@as []" || "${CURRENT_DESKLETS}" == "[]" ]]; then
+    gsettings set org.cinnamon enabled-desklets "['workstation-telemetry@spheradian.org:0:960:72']"
+  else
+    NEW_DESKLETS="${CURRENT_DESKLETS%]}, 'workstation-telemetry@spheradian.org:0:960:72']"
+    gsettings set org.cinnamon enabled-desklets "${NEW_DESKLETS}"
+  fi
 fi
 
 echo "[5/5] Configuring GNOME Terminal Workstation OS palette..."

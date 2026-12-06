@@ -608,6 +608,51 @@ def _render_metacity_xml(tokens: dict[str, Any]) -> str:
 """
 
 
+def _render_wallpaper_svg(tokens: dict[str, Any]) -> str:
+    p = tokens["palette"]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="zenith" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#162447"/>
+      <stop offset="60%" stop-color="{p["bgCanvas"]}"/>
+      <stop offset="100%" stop-color="#060913"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="{p["line"]}" stroke-width="1" stroke-opacity="0.38"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#zenith)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+
+  <!-- Geodesic / Planisphere Reticle -->
+  <g transform="translate(960,540)" fill="none">
+    <circle r="340" stroke="{p["line"]}" stroke-width="1.2" stroke-opacity="0.7"/>
+    <circle r="240" stroke="{p["accentBlue"]}" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="6 6"/>
+    <circle r="140" stroke="{p["accentCyan"]}" stroke-width="1.2" stroke-opacity="0.45"/>
+    <circle r="6" fill="{p["accentCyan"]}" fill-opacity="0.7"/>
+    <line x1="-380" y1="0" x2="380" y2="0" stroke="{p["line"]}" stroke-width="1" stroke-opacity="0.55"/>
+    <line x1="0" y1="-380" x2="0" y2="380" stroke="{p["line"]}" stroke-width="1" stroke-opacity="0.55"/>
+    <ellipse rx="340" ry="120" stroke="{p["accentCyan"]}" stroke-width="1" stroke-opacity="0.22"/>
+    <ellipse rx="120" ry="340" stroke="{p["accentCyan"]}" stroke-width="1" stroke-opacity="0.22"/>
+  </g>
+
+  <!-- Workstation OS Corner Brackets -->
+  <g stroke="{p["accentCyan"]}" stroke-width="2" stroke-opacity="0.55" fill="none">
+    <path d="M 32 72 L 32 52 L 52 52"/>
+    <path d="M 1888 72 L 1888 52 L 1868 52"/>
+    <path d="M 32 1028 L 32 1048 L 52 1048"/>
+    <path d="M 1888 1028 L 1888 1048 L 1868 1048"/>
+  </g>
+
+  <text x="56" y="1044" fill="{p["textMuted"]}" fill-opacity="0.65"
+        font-family="JetBrains Mono, Ubuntu Mono, monospace" font-size="13" letter-spacing="2">
+    SPHERADIAN // WORKSTATION OS  ·  4π STERADIANS
+  </text>
+</svg>
+"""
+
+
 def build_theme(tokens_path: Path = DEFAULT_TOKENS, output_dir: Path = DEFAULT_OUTPUT) -> Path:
     """Build the complete Cinnamon/GTK/Metacity theme directory from design tokens."""
     tokens = load_tokens(tokens_path)
@@ -618,6 +663,7 @@ def build_theme(tokens_path: Path = DEFAULT_TOKENS, output_dir: Path = DEFAULT_O
         output_dir / "gtk-3.0" / "gtk.css": _render_gtk_css(tokens, is_gtk4=False),
         output_dir / "gtk-4.0" / "gtk.css": _render_gtk_css(tokens, is_gtk4=True),
         output_dir / "metacity-1" / "metacity-theme-3.xml": _render_metacity_xml(tokens),
+        output_dir / "wallpaper.svg": _render_wallpaper_svg(tokens),
     }
 
     for path, content in files.items():
