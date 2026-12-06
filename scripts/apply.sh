@@ -8,10 +8,10 @@ BACKUP_FILE="${BACKUP_DIR}/cinnamon-raw-${STAMP}.dconf"
 
 mkdir -p "${BACKUP_DIR}"
 echo "[1/5] Backing up current Cinnamon dconf state -> ${BACKUP_FILE}"
-if dconf dump /org/cinnamon/ > "${BACKUP_FILE}" 2>/dev/null; then
+if command -v dconf >/dev/null 2>&1 && dconf dump /org/cinnamon/ > "${BACKUP_FILE}" 2>/dev/null; then
   ln -sfn "cinnamon-raw-${STAMP}.dconf" "${BACKUP_DIR}/latest-cinnamon.dconf"
 else
-  echo "Warning: could not dump dconf (no active DBus session?); continuing."
+  echo "Warning: could not dump dconf (dconf-cli missing or no active DBus session); continuing."
 fi
 
 echo "[2/5] Building Spheradian-Workstation theme..."
@@ -62,7 +62,7 @@ fi
 
 echo "[5/5] Configuring GNOME Terminal Workstation OS palette..."
 TERM_PROFILE="$(gsettings get org.gnome.Terminal.ProfilesList default 2>/dev/null | tr -d "'")" || true
-if [[ -n "${TERM_PROFILE}" ]]; then
+if [[ -n "${TERM_PROFILE}" ]] && command -v dconf >/dev/null 2>&1; then
   TERM_PATH="/org/gnome/terminal/legacy/profiles:/:${TERM_PROFILE}/"
   dconf write "${TERM_PATH}use-theme-colors" "false"
   dconf write "${TERM_PATH}background-color" "'#0B1020'"
