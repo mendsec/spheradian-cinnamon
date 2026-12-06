@@ -20,7 +20,7 @@ class TestNiriAndRelease(unittest.TestCase):
             "F1 { show-hotkey-overlay; }",
             "F2 { toggle-overview; }",
             'Alt+Space { spawn "fuzzel"; }',
-            "open-floating true",
+            "default-column-width { proportion 0.5; }",
             "#2EFF85",
             "#24C7FF",
             "#FFAD1F",

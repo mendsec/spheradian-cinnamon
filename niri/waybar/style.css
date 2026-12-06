@@ -15,6 +15,7 @@ window#waybar {
 #custom-terminal,
 #custom-files,
 #custom-overview,
+#custom-layout,
 #custom-hotkeys {
     background-color: #0B1020;
     border: 1px solid #23304D;
@@ -34,6 +35,7 @@ window#waybar {
 #custom-terminal:hover,
 #custom-files:hover,
 #custom-overview:hover,
+#custom-layout:hover,
 #custom-hotkeys:hover {
     background-color: #16284C;
     border-color: #4FD1C5;

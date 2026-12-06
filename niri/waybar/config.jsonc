@@ -13,6 +13,7 @@
     "custom/spheradian-domain"
   ],
   "modules-right": [
+    "custom/layout",
     "custom/hotkeys",
     "cpu",
     "memory",
@@ -45,6 +46,11 @@
     "signal": 8,
     "interval": 60,
     "on-click": "$HOME/spheradian-workstation/scripts/domain-switcher.sh --next",
+    "tooltip": false
+  },
+  "custom/layout": {
+    "format": "⚙ LAYOUT",
+    "on-click": "$HOME/spheradian-workstation/scripts/layout-menu.sh",
     "tooltip": false
   },
   "custom/hotkeys": {
