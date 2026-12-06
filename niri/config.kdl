@@ -43,6 +43,37 @@ layout {
     }
 }
 
+// Fast, non-fatiguing Spheradian spatial animations (<= 180ms feel)
+animations {
+    slowdown 0.85
+
+    workspace-switch {
+        spring damping-ratio=0.92 stiffness=1200 epsilon=0.0001
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=0.92 stiffness=1100 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 130
+        curve "ease-out-cubic"
+    }
+
+    window-close {
+        duration-ms 110
+        curve "ease-out-quad"
+    }
+
+    window-movement {
+        spring damping-ratio=0.92 stiffness=1100 epsilon=0.0001
+    }
+
+    overview-open-close {
+        spring damping-ratio=0.92 stiffness=1100 epsilon=0.0001
+    }
+}
+
 // Trust Domain border examples (compositor-owned, unforgeable by apps)
 window-rule {
     match app-id=r#"^(firefox|chromium|google-chrome)$"#
@@ -63,8 +94,6 @@ spawn-at-startup "swaybg" "-i" "/home/spheradian/.themes/Spheradian-Workstation/
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
 
-prefer-no-csd
-
 binds {
     // Hotkey map (F1, Super+F1, or Super+/)
     F1 { show-hotkey-overlay; }
@@ -79,18 +108,22 @@ binds {
     Mod+E { spawn "nemo"; }
     Alt+E { spawn "nemo"; }
 
-    // Planisphere Overview (F2, Super+F2, Super+O, Alt+O)
+    // Planisphere Overview (drag windows across Galaxies!)
     F2 { toggle-overview; }
     Mod+F2 { toggle-overview; }
     Mod+O { toggle-overview; }
     Alt+O { toggle-overview; }
 
-    // Close window
+    // Window controls: Close, Maximize, Float
     Mod+Q { close-window; }
     Alt+Q { close-window; }
     Alt+F4 { close-window; }
+    Mod+F { maximize-column; }
+    F11 { maximize-column; }
+    Mod+V { toggle-window-floating; }
+    Mod+R { switch-preset-column-width; }
 
-    // Focus columns & Galaxies (Super+Arrows or Ctrl+Alt+Arrows)
+    // Navigate columns & Galaxies
     Mod+Left  { focus-column-left; }
     Mod+Right { focus-column-right; }
     Mod+Up    { focus-workspace-up; }
@@ -100,11 +133,25 @@ binds {
     Ctrl+Alt+Up    { focus-workspace-up; }
     Ctrl+Alt+Down  { focus-workspace-down; }
 
+    // Reorder / swap columns
     Mod+Shift+Left  { move-column-left; }
     Mod+Shift+Right { move-column-right; }
+    Mod+Comma  { consume-or-expel-window-left; }
+    Mod+Period { consume-or-expel-window-right; }
+
+    // Teleport window to another Galaxy (fast spatial warp!)
     Mod+Shift+Up    { move-column-to-workspace-up; }
     Mod+Shift+Down  { move-column-to-workspace-down; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Ctrl+Shift+1 { move-column-to-workspace 1; }
+    Ctrl+Shift+2 { move-column-to-workspace 2; }
+    Ctrl+Shift+3 { move-column-to-workspace 3; }
+    Ctrl+Shift+4 { move-column-to-workspace 4; }
 
+    // Jump to Galaxy 1..4
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }
@@ -114,8 +161,5 @@ binds {
     Ctrl+3 { focus-workspace 3; }
     Ctrl+4 { focus-workspace 4; }
 
-    Mod+F { maximize-column; }
-    F11 { maximize-column; }
-    Mod+R { switch-preset-column-width; }
     Mod+Shift+E { quit; }
 }
