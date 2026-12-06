@@ -127,11 +127,13 @@ binds {
     Mod+E { spawn "nemo"; }
     Alt+E { spawn "nemo"; }
 
-    // Planisphere Overview (drag windows across Galaxies!)
+    // Planisphere Overview & MRU Window Switcher (CMP-03)
     F2 { toggle-overview; }
     Mod+F2 { toggle-overview; }
     Mod+O { toggle-overview; }
     Alt+O { toggle-overview; }
+    Mod+Tab { spawn "python3" "/home/spheradian/spheradian-workstation/scripts/window_switcher.py"; }
+    Alt+Tab { spawn "python3" "/home/spheradian/spheradian-workstation/scripts/window_switcher.py"; }
 
     // Window controls: Close, Maximize, Float
     Mod+Q { close-window; }

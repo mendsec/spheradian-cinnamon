@@ -9,12 +9,12 @@
 
 ## 2. Conversion Roadmap (`v0.2.0` → `v0.4.0`)
 
-| Phase | Feature | Mechanism | Latency / Ergonomics Budget |
-|---|---|---|---|
-| **P1 (Now)** | **Hot-Edge Panning** | Rust patch in `niri` pointer motion handler (`src/input/mod.rs`) | Edge zone `<= 4 px`, dwell `160 ms`, cooldown `380 ms`; triggers `focus_column_left` / `focus_column_right` |
-| **P1 (Now)** | **Spheradian Warp / Teleport Shader** | Native Niri `custom-shader` GLSL in `animations { window-open / window-close }` | `120–140 ms` `ease-out-cubic` subtle cyan/teal spatial materialize; `0` continuous GPU idle cost |
-| **P2** | **Compositor Titlebar & Domain Badge** | Custom `render` pass in Niri `border` / titlebar decoration | `24 px` header cap with `★ ■ ● ◆ ▲` motif + `Minimize / Maximize / Close` hit targets |
-| **P3** | **Free Drag-Swap & Galaxy Warp** | Pointer drag-drop across columns and Overview Galaxies | Seamless column reorder + Galaxy teleport |
+| Phase | Status | Feature | Mechanism | Latency / Ergonomics Budget |
+|---|---|---|---|---|
+| **P1** | **Done** | **Hot-Edge Panning** | Rust patch in `niri` pointer motion handler (`0001-hot-edge-panning.patch`) | Edge zone `<= 4 px`, cooldown `380 ms`; triggers `focus_left()` / `focus_right()` |
+| **P1** | **Done** | **Spheradian Warp / Teleport Shader** | Native Niri `custom-shader` GLSL in `animations { window-open / window-close }` | `120–140 ms` `ease-out-cubic` subtle cyan/teal spatial materialize; `0` continuous GPU idle cost |
+| **P2** | **In Progress** | **MRU Window Switcher (`CMP-03`) & Domain Badge** | `scripts/window_switcher.py` (`Alt+Tab`/`Super+Tab`) + compositor `24 px` header cap (`★ ■ ● ◆ ▲`) | `<= 15 ms` MRU rank across all Galaxies; unforgeable domain motif |
+| **P3** | **Planned** | **Free Drag-Swap & Galaxy Warp** | Pointer drag-drop across columns and Overview Galaxies | Seamless column reorder + Galaxy teleport |
 
 ---
 
