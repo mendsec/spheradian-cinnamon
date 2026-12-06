@@ -702,6 +702,20 @@ def build_theme(tokens_path: Path = DEFAULT_TOKENS, output_dir: Path = DEFAULT_O
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
+    svg_path = output_dir / "wallpaper.svg"
+    png_path = output_dir / "wallpaper.png"
+    try:
+        import gi
+
+        gi.require_version("GdkPixbuf", "2.0")
+        from gi.repository import GdkPixbuf
+
+        pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(svg_path), 1920, 1080, False)
+        if pixbuf is not None:
+            pixbuf.savev(str(png_path), "png", [], [])
+    except Exception:  # noqa: S110
+        pass
+
     return output_dir
 
 

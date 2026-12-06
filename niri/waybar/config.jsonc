@@ -40,8 +40,7 @@
     "tooltip": false
   },
   "custom/spheradian-domain": {
-    "exec": "echo '■ TRUSTED // WORK  ·  PLANISPHERE'",
-    "interval": "once",
+    "format": "■ TRUSTED // WORK  ·  PLANISPHERE",
     "tooltip": false
   },
   "custom/hotkeys": {

@@ -69,7 +69,7 @@ class TestThemeBuilder(unittest.TestCase):
             out_dir = Path(tmp) / "Spheradian-Workstation"
             build_theme(TOKENS_PATH, out_dir)
             for path in out_dir.rglob("*"):
-                if path.is_file():
+                if path.is_file() and path.suffix != ".png":
                     text = path.read_text(encoding="utf-8")
                     self.assertNotIn("{{", text, f"Unsubstituted placeholder in {path}")
                     self.assertNotIn("}}", text, f"Unsubstituted placeholder in {path}")
