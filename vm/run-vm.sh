@@ -11,6 +11,11 @@ if [[ ! -f "${DISK_IMG}" || ! -f "${SEED_ISO}" ]]; then
 fi
 
 echo "Starting Spheradian-Workstation VM (SSH on localhost:2222, user/pass: spheradian/spheradian)..."
+VGA_ARGS=(-device virtio-vga -display gtk)
+if [[ "${1:-}" == "--gl" ]]; then
+  VGA_ARGS=(-device virtio-vga-gl -display "gtk,gl=on")
+fi
+
 exec qemu-system-x86_64 \
   -name "Spheradian-Workstation" \
   -enable-kvm \
@@ -19,8 +24,7 @@ exec qemu-system-x86_64 \
   -smp 4 \
   -drive "file=${DISK_IMG},format=qcow2,if=virtio" \
   -drive "file=${SEED_ISO},format=raw,if=virtio,readonly=on" \
-  -device virtio-vga-gl \
-  -display gtk,gl=on \
+  "${VGA_ARGS[@]}" \
   -nic "user,model=virtio-net-pci,hostfwd=tcp::2222-:22" \
   -device qemu-xhci \
   -device usb-tablet

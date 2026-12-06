@@ -147,7 +147,9 @@ stage {{
     -arrow-rise: 8px;
 }}
 
-.popup-menu {{
+.popup-menu,
+.popup-menu-content,
+.menu {{
     color: {p["textPrimary"]};
     background-color: {p["bgPanel"]};
     border: 1px solid {p["line"]};
