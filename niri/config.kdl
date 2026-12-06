@@ -54,6 +54,7 @@ window-rule {
     }
 }
 
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
 spawn-at-startup "swaybg" "-i" "/home/spheradian/.themes/Spheradian-Workstation/wallpaper.png" "-m" "fill"
 spawn-at-startup "waybar"
 spawn-at-startup "mako"

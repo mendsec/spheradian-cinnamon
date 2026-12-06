@@ -463,6 +463,36 @@ menu,
     color: {p["textPrimary"]};
     border: 1px solid {p["line"]};
     border-radius: {r_md};
+    padding: 4px;
+}}
+
+menubar,
+.menubar {{
+    background-color: {p["bgPanel"]};
+    color: {p["textPrimary"]};
+    border-bottom: 1px solid {p["line"]};
+    padding: 2px 6px;
+}}
+
+menubar > menuitem,
+.menubar > menuitem {{
+    padding: 5px 10px;
+    margin: 0 2px;
+    border-radius: {r_sm};
+}}
+
+menubar > menuitem:hover,
+.menubar > menuitem:hover {{
+    background-color: {p["bgElevated"]};
+    color: {p["accentCyan"]};
+}}
+
+menu menuitem,
+.menu menuitem,
+popover modelbutton {{
+    padding: 6px 14px;
+    min-height: 24px;
+    border-radius: {r_sm};
 }}
 
 menuitem:hover,
