@@ -1,0 +1,50 @@
+#cloud-config
+hostname: spheradian-workstation
+manage_etc_hosts: true
+
+users:
+  - name: spheradian
+    gecos: Spheradian Workstation
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: users, admin, video, render, audio, input
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: spheradian
+
+ssh_pwauth: true
+
+package_update: true
+package_upgrade: false
+packages:
+  - cinnamon-core
+  - lightdm
+  - nemo
+  - gnome-terminal
+  - fonts-jetbrains-mono
+  - fonts-inter
+  - git
+  - python3
+  - dbus-x11
+  - mesa-vulkan-drivers
+  - spice-vdagent
+  - qemu-guest-agent
+  - waybar
+  - fuzzel
+
+runcmd:
+  - |
+    su - spheradian -c '
+      git clone https://github.com/mendsec/spheradian-cinnamon.git ~/spheradian-cinnamon
+      cd ~/spheradian-cinnamon
+      dbus-run-session -- ./scripts/apply.sh || true
+    '
+  - |
+    mkdir -p /etc/lightdm/lightdm.conf.d
+    cat <<'EOF' > /etc/lightdm/lightdm.conf.d/50-spheradian-autologin.conf
+    [Seat:*]
+    autologin-user=spheradian
+    autologin-user-timeout=0
+    user-session=cinnamon
+    EOF
+  - systemctl enable lightdm
+  - systemctl restart lightdm || true
