@@ -34,8 +34,8 @@ packages:
 runcmd:
   - |
     su - spheradian -c '
-      git clone https://github.com/mendsec/spheradian-cinnamon.git ~/spheradian-cinnamon
-      cd ~/spheradian-cinnamon
+      git clone https://github.com/mendsec/spheradian-workstation.git ~/spheradian-workstation
+      cd ~/spheradian-workstation
       dbus-run-session -- ./scripts/apply.sh || true
     '
   - |
