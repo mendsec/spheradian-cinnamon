@@ -3,7 +3,8 @@
 input {
     keyboard {
         xkb {
-            layout "us"
+            model "pc105"
+            layout "br"
         }
     }
     touchpad {
@@ -60,21 +61,37 @@ spawn-at-startup "mako"
 prefer-no-csd
 
 binds {
+    // Hotkey map (F1 or Super+/)
     F1 { show-hotkey-overlay; }
     Mod+Slash { show-hotkey-overlay; }
 
+    // Launchers (Super + Alt aliases for nested VM comfort)
     Mod+Return { spawn "gnome-terminal"; }
+    Alt+Return { spawn "gnome-terminal"; }
     Mod+Space { spawn "fuzzel"; }
     Alt+Space { spawn "fuzzel"; }
     Mod+E { spawn "nemo"; }
-    Mod+O { toggle-overview; }
-    F2 { toggle-overview; }
-    Mod+Q { close-window; }
+    Alt+E { spawn "nemo"; }
 
+    // Planisphere Overview (F2 / Super+O / Alt+O)
+    F2 { toggle-overview; }
+    Mod+O { toggle-overview; }
+    Alt+O { toggle-overview; }
+
+    // Close window
+    Mod+Q { close-window; }
+    Alt+Q { close-window; }
+    Alt+F4 { close-window; }
+
+    // Focus columns & Galaxies (Super+Arrows or Ctrl+Alt+Arrows)
     Mod+Left  { focus-column-left; }
     Mod+Right { focus-column-right; }
     Mod+Up    { focus-workspace-up; }
     Mod+Down  { focus-workspace-down; }
+    Ctrl+Alt+Left  { focus-column-left; }
+    Ctrl+Alt+Right { focus-column-right; }
+    Ctrl+Alt+Up    { focus-workspace-up; }
+    Ctrl+Alt+Down  { focus-workspace-down; }
 
     Mod+Shift+Left  { move-column-left; }
     Mod+Shift+Right { move-column-right; }
@@ -85,8 +102,13 @@ binds {
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }
     Mod+4 { focus-workspace 4; }
+    Ctrl+1 { focus-workspace 1; }
+    Ctrl+2 { focus-workspace 2; }
+    Ctrl+3 { focus-workspace 3; }
+    Ctrl+4 { focus-workspace 4; }
 
     Mod+F { maximize-column; }
+    F11 { maximize-column; }
     Mod+R { switch-preset-column-width; }
     Mod+Shift+E { quit; }
 }
